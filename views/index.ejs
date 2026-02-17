@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/index.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="pokemon-card">
+        <h1>Guess That Pokemon</h1>
+        <img class="pokemon-sprite" src="<%= image %>" alt="">
+        <div class="choices">
+            <% for(let i = 0; i < names.length; i++) { %>
+
+                <% if(names[i] === answer) { %>
+                    <div class="choice" data="answer">
+                        <%= names[i] %>
+                    </div>
+                    <% } else { %>
+                        <div class="choice">
+                            <%= names[i] %>
+                        </div>
+                        <% } %>
+                            <% } %>
+        </div>
+    </div>
+    <script>
+        var choices = document.querySelectorAll(".choice")
+        var answer = document.querySelector("[data]");
+        var title = document.querySelector("h1");
+        choices.forEach(function(choice) {
+            choice.addEventListener("click", (event) => {
+                console.log(choice)
+                if (choice.getAttribute("data") != "answer") {
+                    choice.id = "wrong";
+                    title.innerText = "Incorrect!!!"
+                } else {
+                    title.innerText = "Correct!!!"
+                }
+                answer.id = "correct";
+            });
+
+        });
+    </script>
+</body>
+
+</html>
